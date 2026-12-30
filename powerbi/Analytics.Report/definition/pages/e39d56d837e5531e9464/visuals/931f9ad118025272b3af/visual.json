@@ -1,0 +1,138 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.0.0/schema.json",
+  "name": "931f9ad118025272b3af",
+  "position": {
+    "x": 16,
+    "y": 454,
+    "z": 6000,
+    "height": 330,
+    "width": 1248,
+    "tabOrder": 6000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "drillFilterOtherVisuals": true,
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactChecks"
+                    }
+                  },
+                  "Property": "Source"
+                }
+              },
+              "queryRef": "FactChecks.Source",
+              "nativeQueryRef": "Source",
+              "active": true
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactChecks"
+                    }
+                  },
+                  "Property": "Category"
+                }
+              },
+              "queryRef": "FactChecks.Category",
+              "nativeQueryRef": "Category",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactChecks"
+                    }
+                  },
+                  "Property": "Total checks"
+                }
+              },
+              "queryRef": "FactChecks.Total checks",
+              "nativeQueryRef": "Total checks",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactChecks"
+                    }
+                  },
+                  "Property": "Video checks"
+                }
+              },
+              "queryRef": "FactChecks.Video checks",
+              "nativeQueryRef": "Video checks",
+              "active": true
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactChecks"
+                    }
+                  },
+                  "Property": "Video coverage"
+                }
+              },
+              "queryRef": "FactChecks.Video coverage",
+              "nativeQueryRef": "Video coverage",
+              "active": true
+            }
+          ]
+        }
+      },
+      "sortDefinition": {
+        "sort": [
+          {
+            "field": {
+              "Measure": {
+                "Expression": {
+                  "SourceRef": {
+                    "Entity": "FactChecks"
+                  }
+                },
+                "Property": "Total checks"
+              }
+            },
+            "direction": "Descending"
+          }
+        ]
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "text": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Checks by source and category'"
+                }
+              }
+            },
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

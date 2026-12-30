@@ -1,0 +1,25 @@
+{
+  "geography": {
+    "groups": 28,
+    "valid_entries": 249
+  },
+  "fact_checks": {
+    "source_category_groups": 19,
+    "checks": 4921,
+    "video_links": 996,
+    "sources": 4
+  },
+  "finance": {
+    "aggregate_rows": 598,
+    "transactions": 607,
+    "sales_usd": "103335548.38",
+    "profit_usd": "14778947.38",
+    "units_sold": 971608,
+    "top_profit_product": "Paseo",
+    "countries": 5,
+    "years": [
+      2013,
+      2014
+    ]
+  }
+}

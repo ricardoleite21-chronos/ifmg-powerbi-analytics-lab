@@ -1,0 +1,14 @@
+{
+  "paises.csv": {
+    "size_bytes": 38787,
+    "sha256": "42d293b79249b7822f79e98c6e65f45e928c05d97e6b1289e7817faeb694994f"
+  },
+  "central_de_fatos.csv": {
+    "size_bytes": 25323850,
+    "sha256": "bcbb1470151644bbd005e42234ea3e197483f9d2be7e8a21b3b555d002add81f"
+  },
+  "Financial Sample.xlsx": {
+    "size_bytes": 83418,
+    "sha256": "c3f17156ab7c192571ecfc742e88c16a4b7243a4d4b4a420fcb68dec44e10196"
+  }
+}

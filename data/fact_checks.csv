@@ -1,0 +1,20 @@
+Source,Category,Checks,Video links
+COMPROVA,['Eleições'],30,0
+COMPROVA,['Pandemia'],207,0
+COMPROVA,['Políticas públicas'],107,0
+COMPROVA,['Urgente'],1,0
+COMPROVA,['Verificação'],16,0
+ESTADAO_VERIFICA,[],593,0
+boatos,Brasil,579,140
+boatos,Ciência,46,19
+boatos,Entretenimento,255,77
+boatos,Esporte,122,40
+boatos,Lista,18,4
+boatos,Mundo,322,106
+boatos,Opinião,32,26
+boatos,Política,892,206
+boatos,Religião,147,29
+boatos,Saúde,343,109
+boatos,Tecnologia,294,198
+fato-ou-fake,(blank),689,36
+fato-ou-fake,CORONAVÍRUS,228,6

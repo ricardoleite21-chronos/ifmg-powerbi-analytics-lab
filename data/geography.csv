@@ -1,0 +1,29 @@
+Continent,Region Name,Intermediate Region Name,Land Locked Developing Countries (LLDC),Country entries
+Africa,Africa,(blank),(blank),7
+Africa,Africa,Eastern Africa,(blank),12
+Africa,Africa,Eastern Africa,TRUE,8
+Africa,Africa,Middle Africa,(blank),7
+Africa,Africa,Middle Africa,TRUE,2
+Africa,Africa,Southern Africa,(blank),2
+Africa,Africa,Southern Africa,TRUE,3
+Africa,Africa,Western Africa,(blank),14
+Africa,Africa,Western Africa,TRUE,3
+Antarctica,Africa,Eastern Africa,(blank),1
+Antarctica,Americas,South America,(blank),2
+Antarctica,Oceania,(blank),(blank),1
+Asia,Africa,Eastern Africa,(blank),1
+Asia,Asia,(blank),(blank),37
+Asia,Asia,(blank),TRUE,12
+Asia,Oceania,(blank),(blank),1
+Europe,Asia,(blank),(blank),1
+Europe,Europe,(blank),#N/A,1
+Europe,Europe,(blank),(blank),47
+Europe,Europe,(blank),TRUE,2
+Europe,Europe,Channel Islands,(blank),2
+North America,Americas,(blank),(blank),5
+North America,Americas,Caribbean,(blank),28
+North America,Americas,Central America,(blank),8
+Oceania,Asia,(blank),(blank),1
+Oceania,Oceania,(blank),(blank),27
+South America,Americas,South America,(blank),12
+South America,Americas,South America,TRUE,2
