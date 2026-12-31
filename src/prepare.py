@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse,csv,collections,json
 from pathlib import Path
 from decimal import Decimal, ROUND_HALF_EVEN
-from datetime import datetime
+from contextlib import closing
 ROOT=Path(__file__).resolve().parents[1]
 def write_csv(path,fields,rows):
     path.parent.mkdir(parents=True,exist_ok=True)
@@ -35,18 +35,18 @@ def prepare_fact_checks(path,target):
     return len(rows),sum(v[1] for v in counts.values())
 def prepare_finance(path,target):
     import openpyxl
-    wb=openpyxl.load_workbook(path,data_only=True,read_only=True)
-    ws=wb['Sheet1'];cells=iter(ws.values);header=[str(x).strip() for x in next(cells)]
-    fields=['Segment','Country','Product','Discount Band','Units Sold','Sales','Profit','Year','Month Number','Month']
-    counts=collections.defaultdict(lambda:[0,Decimal('0'),Decimal('0'),0])
-    raw=0
-    def fixed(x):return Decimal(str(x)).quantize(Decimal('0.0001'),rounding=ROUND_HALF_EVEN)
-    for row in cells:
-        if all(x is None for x in row):continue
-        r=dict(zip(header,row));raw+=1
-        if r['Product']=='Montana':continue
-        key=(str(r['Segment']).upper(),str(r['Country']),str(r['Product']),'Not applicable' if r['Discount Band']=='None' else str(r['Discount Band']),int(r['Year']),int(r['Month Number']),str(r['Month Name']))
-        a=counts[key];a[0]+=int(round(r['Units Sold']));a[1]+=fixed(r['Sales']);a[2]+=fixed(r['Profit']);a[3]+=1
+    with closing(openpyxl.load_workbook(path,data_only=True,read_only=True)) as wb:
+        ws=wb['Sheet1'];cells=iter(ws.values);header=[str(x).strip() for x in next(cells)]
+        fields=['Segment','Country','Product','Discount Band','Units Sold','Sales','Profit','Year','Month Number','Month']
+        counts=collections.defaultdict(lambda:[0,Decimal('0'),Decimal('0'),0])
+        raw=0
+        def fixed(x):return Decimal(str(x)).quantize(Decimal('0.0001'),rounding=ROUND_HALF_EVEN)
+        for row in cells:
+            if all(x is None for x in row):continue
+            r=dict(zip(header,row));raw+=1
+            if r['Product']=='Montana':continue
+            key=(str(r['Segment']).upper(),str(r['Country']),str(r['Product']),'Not applicable' if r['Discount Band']=='None' else str(r['Discount Band']),int(r['Year']),int(r['Month Number']),str(r['Month Name']))
+            a=counts[key];a[0]+=int(round(r['Units Sold']));a[1]+=fixed(r['Sales']);a[2]+=fixed(r['Profit']);a[3]+=1
     out=[]
     for k,v in sorted(counts.items()):
         out.append(dict(zip(fields,[*k[:4],*v[:3],*k[4:]]),**{'Transactions':v[3]}))

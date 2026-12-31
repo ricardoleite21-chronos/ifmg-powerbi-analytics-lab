@@ -9,7 +9,7 @@ O projeto consolida três casos de Business Intelligence: classificação geogr�
 - Projeto Power BI (PBIP) com três páginas e medidas DAX.
 - Consultas Power Query com dados agregados incorporados, sem caminhos absolutos.
 - Scripts para preparar dados a partir dos arquivos originais autorizados e gerar o PBIP.
-- 18 testes locais de qualidade e integridade.
+- 24 testes locais, cobertura de 100% das 147 instruções Python e validação estrutural de 28 artefatos PBIP/PBIR.
 - [Prévia dos gráficos](assets/financial-preview.png), [documentação](docs/COURSE_MAP.md) e [certificado público protegido](certificates/IFMG_PowerBI_Public_Copy.pdf).
 
 ## Indicadores
@@ -22,7 +22,8 @@ Extraia os arquivos e abra `powerbi/IFMG_Analytics.pbip` no Power BI Desktop atu
 
 ```bash
 python src/validate.py
-python -m unittest discover -s tests -v
+python -m pip install -r requirements-ci.txt
+python -m pytest -q -W error tests
 ```
 
-Os testes passaram localmente. Renderização, atualização efetiva e exportação nativa no Power BI Desktop ainda não foram validadas. O projeto não foi publicado no Power BI Service ou GitHub, e o fluxo de integração contínua somente será executado após o primeiro push.
+Os testes locais foram aprovados e as bases publicadas reconciliadas. O [GitHub Actions](https://github.com/ricardoleite21-chronos/ifmg-powerbi-analytics-lab/actions/workflows/quality.yml) exige 100% de cobertura de instruções Python, geração determinística e auditoria de segurança em Linux e Windows. Renderização, atualização efetiva e exportação nativa no Power BI Desktop ainda não foram validadas. O projeto não foi publicado no Power BI Service.

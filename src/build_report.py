@@ -7,7 +7,7 @@ BASE='https://developer.microsoft.com/json-schemas/fabric/'
 TARGET=ROOT/'powerbi';REPORT=TARGET/'Analytics.Report';MODEL=TARGET/'Analytics.SemanticModel'
 def ident(s):return uuid.uuid5(uuid.NAMESPACE_URL,'ifmg-powerbi-analytics-lab/'+s).hex[:20]
 def lineage(s):return str(uuid.uuid5(uuid.NAMESPACE_URL,'ifmg-powerbi-analytics-lab/'+s))
-def dump(p,obj):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+def dump(p,obj):p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(obj,ensure_ascii=False,indent=2)+'\n',encoding='utf-8',newline='\n')
 def table(name,file,numeric,measures,category=None):
     raw=(ROOT/'data'/file).read_bytes()
     with (ROOT/'data'/file).open(encoding='utf-8',newline='') as f: cols=next(csv.reader(f))
@@ -35,15 +35,19 @@ def literal(v):return {'expr':{'Literal':{'Value':v}}}
 def projection(entity,name):
     t=next(t for t in TABLES if t['name']==entity)
     kind='Measure' if name in {m['name'] for m in t['measures']} else 'Column'
-    if kind=='Column':assert name in {c['name'] for c in t['columns']}
+    if kind=='Column' and name not in {c['name'] for c in t['columns']}:
+        raise ValueError(f'Unknown field: {entity}.{name}')
     return {'field':{kind:{'Expression':{'SourceRef':{'Entity':entity}},'Property':name}},'queryRef':entity+'.'+name,'nativeQueryRef':name,'active':True}
 def page(key,label,entity,visuals):
     pid=ident(key);p=REPORT/'definition/pages'/pid
     dump(p/'page.json',{'$schema':BASE+'item/report/definition/page/2.0.0/schema.json','name':pid,'displayName':label,'displayOption':'FitToPage','width':1280,'height':800})
     boxes=[]
     for i,(typ,title,x,y,w,h,roles,sort) in enumerate(visuals):
-        assert x>=0 and y>=0 and x+w<=1280 and y+h<=800
-        for xx,yy,ww,hh in boxes:assert x+w<=xx or xx+ww<=x or y+h<=yy or yy+hh<=y
+        if not (x>=0 and y>=0 and w>0 and h>0 and x+w<=1280 and y+h<=800):
+            raise ValueError(f'Visual outside page: {title}')
+        for xx,yy,ww,hh in boxes:
+            if not (x+w<=xx or xx+ww<=x or y+h<=yy or yy+hh<=y):
+                raise ValueError(f'Visual overlap: {title}')
         boxes.append((x,y,w,h));vid=ident(key+'/'+str(i));z=i*1000
         q={'queryState':{r:{'projections':[projection(entity,n) for n in names]} for r,names in roles.items()}}
         if sort:q['sortDefinition']={'sort':[{'field':projection(entity,sort)['field'],'direction':'Descending'}]}

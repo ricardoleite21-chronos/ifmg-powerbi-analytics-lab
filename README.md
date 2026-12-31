@@ -4,7 +4,8 @@
 ![Power Query](https://img.shields.io/badge/Power%20Query-M-217346)
 ![DAX](https://img.shields.io/badge/DAX-measures-4472C4)
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
-![Data quality](https://img.shields.io/badge/Local%20tests-18%20passed-2E7D32)
+[![Quality CI](https://github.com/ricardoleite21-chronos/ifmg-powerbi-analytics-lab/actions/workflows/quality.yml/badge.svg)](https://github.com/ricardoleite21-chronos/ifmg-powerbi-analytics-lab/actions/workflows/quality.yml)
+![Python coverage target](https://img.shields.io/badge/Python%20coverage%20target-100%25-2E7D32)
 [![IFMG course](https://img.shields.io/badge/IFMG-40h%20course-00806A)](certificates/IFMG_PowerBI_Public_Copy.pdf)
 
 # IFMG Power BI Analytics Lab
@@ -61,17 +62,18 @@ Each committed CSV is embedded byte-for-byte in a Power Query partition, making 
 
 ```bash
 python src/validate.py
-python -m unittest discover -s tests -v
+python -m pip install -r requirements-ci.txt
+python -m pytest -q -W error tests
 python src/build_report.py
 ```
 
-The above commands use Python's standard library only. To regenerate aggregates from the original course files, install the optional Excel reader and provide your own authorised file paths:
+The report generator and metric reconciliation use Python's standard library only; the automated tests also exercise Excel preparation using openpyxl. To regenerate aggregates from the original course files, install the optional Excel reader and provide your own authorised file paths:
 
 ```bash
 python -m pip install -r requirements-prepare.txt
 python src/prepare.py --countries /path/to/paises.csv --fact-checks /path/to/central_de_fatos.csv --finance "/path/to/Financial Sample.xlsx"
 python src/build_report.py
-python -m unittest discover -s tests -v
+python -m pytest -q -W error tests
 ```
 
 The preparation step deliberately fails on missing/duplicate private URLs before creating the fact-check aggregates. Inputs should be the same editions documented in [data provenance](docs/DATA_PROVENANCE.md); different editions naturally produce different totals.
@@ -82,8 +84,9 @@ Business Intelligence · Data Analysis · Data Visualisation · ETL · Power Que
 
 ## Validation and deployment status
 
-- 18 local tests passed: reconciliation, null handling, duplicates, embedded dataset equality, visual field references and layout bounds.
-- GitHub Actions workflow supplied for reproducible checks; not yet executed on GitHub.
+- 24 local tests passed, exercising source preparation using synthetic fixtures, exact reconciliation, embedded dataset equality, reproducible PBIP generation, visual field references and layout bounds. All 147 executable Python statements were covered locally.
+- The 28 schema-bearing PBIP/PBIR artifacts were checked against their published Microsoft JSON schemas locally; no validation errors were found.
+- The GitHub Actions workflow enforces 100% Python statement coverage, exact reproducibility, dependency auditing and static security checks on Linux and Windows; see the live CI badge above for the remote result.
 - Desktop runtime rendering, refresh and PBIX export were **not tested** in the Linux authoring environment. Optional publishing to Power BI Service is documented, not performed. See [deployment guide](docs/DEPLOYMENT.md).
 - Public certificate is a flattened, redacted evidence copy, not an official verification copy or a Microsoft professional certification.
 
